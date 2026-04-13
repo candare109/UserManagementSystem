@@ -16,11 +16,25 @@ public class GlobalExceptionHandler {
             ResourceAlreadyExist ex, HttpServletRequest request) {
             ErrorResponse errorResponse = ErrorResponse.builder()
                     .timestamp(LocalDateTime.now())
-                    .status(String.valueOf(HttpStatus.NOT_FOUND.value()))
+                    .status(String.valueOf(HttpStatus.CONFLICT.value()))
                     .error("User Already Exist")
                     .message(ex.getMessage())
                     .path(request.getRequestURI())
                     .build();
-            return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(ResourceNotFound.class)
+    public ResponseEntity<ErrorResponse> handleNoResourceFoundException(
+            ResourceNotFound ex, HttpServletRequest request){
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .timestamp(LocalDateTime.now())
+                .status(String.valueOf(HttpStatus.NOT_FOUND.value()))
+                .error("User Not Found")
+                .message(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
 }
