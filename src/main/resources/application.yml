@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: UserManagementSystem
+  profiles:
+    active: h2
+ # autoconfigure:
+  #  exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+server:
+  port: 7000
