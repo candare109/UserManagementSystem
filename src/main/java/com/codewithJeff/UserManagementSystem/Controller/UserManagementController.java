@@ -25,19 +25,19 @@ public class UserManagementController {
         return userService.createUser(userRequest);
     };
 
-    @GetMapping("{uuid}")
+    @GetMapping("/{uuid}")
     @ResponseStatus(HttpStatus.OK)
     public UserResponse getUserByUuid(@PathVariable UUID uuid){
         return userService.getUserByUuid(uuid);
     }
 
-    @PutMapping("{uuid}")
-    @ResponseStatus(HttpStatus.ACCEPTED)
+    @PutMapping("/{uuid}")
+    @ResponseStatus(HttpStatus.OK)
     public UserResponse updateUser(@PathVariable UUID uuid, @Valid @RequestBody UserUpdateRequest userUpdateRequest){
         return userService.updateUser(uuid, userUpdateRequest);
     }
 
-    @DeleteMapping("{uuid}")
+    @DeleteMapping("/{uuid}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteUser(@PathVariable UUID uuid){
         userService.deleteUser(uuid);

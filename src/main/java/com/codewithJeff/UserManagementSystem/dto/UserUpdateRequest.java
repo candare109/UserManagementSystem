@@ -1,8 +1,6 @@
 package com.codewithJeff.UserManagementSystem.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,26 +14,26 @@ import java.util.UUID;
 @Builder
 public class UserUpdateRequest {
 
-    @NotNull
-    private UUID uuid;
 
-    @NotNull
+    @NotBlank
     private String firstName;
 
 
     private String middleName;
 
-    @NotNull
+    @NotBlank
     private String lastName;
 
     @Email
     @NotNull
     private String email;
 
+    @NotBlank
+    @Pattern(regexp = "^\\+?[0-9\\-\\s]{7,20}$", message = "Invalid phone number format")
     private String phoneNumber;
 
     @NotNull
     @Positive
-    private int age;
+    private Integer age;
 
 }

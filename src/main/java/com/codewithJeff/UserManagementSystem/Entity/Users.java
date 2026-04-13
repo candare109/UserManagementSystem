@@ -44,7 +44,7 @@ public class Users {
     private String phoneNumber;
 
     @Column(nullable = false)
-    private int age;
+    private Integer age;
 
 
 

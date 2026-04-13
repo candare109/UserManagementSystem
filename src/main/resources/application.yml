@@ -2,7 +2,7 @@ spring:
   application:
     name: UserManagementSystem
   profiles:
-    active: h2
+    active: dev
  # autoconfigure:
   #  exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
 
